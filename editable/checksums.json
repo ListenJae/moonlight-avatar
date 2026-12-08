@@ -1,0 +1,21 @@
+[
+  {
+    "file": "moonlight-detective-prototype-v13-expressions.cmo3",
+    "bytes": 52819940,
+    "sha256": "c2017931d2fc556fce09eab7ebaa7e5be01eec09456823c02232b3c8363a894b"
+  },
+  {
+    "file": "moonlight-detective-rig-source-v21-coat-split.psd",
+    "bytes": 10310198,
+    "sha256": "367cd3f8f1f295e3605b63ba7e3a0b1347457f821c91a8d96d507ad473a3117e",
+    "height": 1293,
+    "width": 1216
+  },
+  {
+    "file": "moonlight-isolated-expressions-v13.psd",
+    "bytes": 493496,
+    "sha256": "bbcb952762f68eb2e94a2e92d3a04dcaf05171f267bdd363902123a8d5518284",
+    "height": 1293,
+    "width": 1216
+  }
+]

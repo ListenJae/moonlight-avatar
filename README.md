@@ -21,6 +21,10 @@ Mac 내장 카메라: `bash start-mac.sh webcam`. macOS 개인정보 보호 설�
 
 ## 개발
 
+### Cubism/PSD 원본 편집
+
+`editable/`에 최신 **v13 CMO3**, **v21 파츠 PSD**, **v13 표정 PSD**가 들어 있습니다. Mac에서도 Cubism Editor로 CMO3를 열어 리깅을 이어가고, PSD는 원화 편집에 사용합니다. 자세한 파일 설명과 웹 재내보내기는 [원본 편집 안내](editable/README.md)를 참고하세요.
+
 `src/`에 TypeScript와 Cubism Web Framework 소스가 있습니다. npm의 esbuild로 각각 번들링합니다:
 
 ```sh
