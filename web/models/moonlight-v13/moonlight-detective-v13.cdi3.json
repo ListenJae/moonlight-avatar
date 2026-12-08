@@ -1,0 +1,552 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "각도 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "각도 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "각도 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "왼쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "",
+			"Name": "왼쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "오른쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "",
+			"Name": "오른쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "눈 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "눈 Y"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "왼쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "오른쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowLX",
+			"GroupId": "",
+			"Name": "왼쪽 눈썹 좌우로"
+		},
+		{
+			"Id": "ParamBrowRX",
+			"GroupId": "",
+			"Name": "오른쪽 눈썹 좌우로"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "",
+			"Name": "왼쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "",
+			"Name": "오른쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamPremadeEyes",
+			"GroupId": "",
+			"Name": "원화 눈"
+		},
+		{
+			"Id": "ParamPremadeMouth",
+			"GroupId": "",
+			"Name": "원화 입"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "입 변형"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "입 여닫기"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "",
+			"Name": "수줍음"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "",
+			"Name": "몸의 회전 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "",
+			"Name": "몸의 회전 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "몸의 회전 Z"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "호흡"
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "",
+			"Name": "머리 흔들림 앞"
+		},
+		{
+			"Id": "ParamHairSide",
+			"GroupId": "",
+			"Name": "머리 흔들림 옆"
+		},
+		{
+			"Id": "ParamHairBack",
+			"GroupId": "",
+			"Name": "머리 흔들림 뒤"
+		},
+		{
+			"Id": "ParamAccessoryEarring",
+			"GroupId": "",
+			"Name": "Earring Sway"
+		},
+		{
+			"Id": "ParamAccessoryRibbon",
+			"GroupId": "",
+			"Name": "Ribbon Sway"
+		},
+		{
+			"Id": "ParamAccessoryBrooch",
+			"GroupId": "",
+			"Name": "Brooch Sway"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "Part18",
+			"Name": "moonlight-isolated-expressions-v13.psd"
+		},
+		{
+			"Id": "Part17",
+			"Name": "moonlight-detective-rig-source-v21-coat-split.psd(레이어를 찾을 수 없음)"
+		},
+		{
+			"Id": "Part15",
+			"Name": "moonlight-detective-rig-source-v20-collar-split.psd(레이어를 찾을 수 없음)"
+		},
+		{
+			"Id": "Part13",
+			"Name": "moonlight-detective-rig-source-v19-clothing.psd(레이어를 찾을 수 없음)"
+		},
+		{
+			"Id": "Part11",
+			"Name": "moonlight-detective-rig-source-v13-eyes.psd(레이어를 찾을 수 없음)"
+		},
+		{
+			"Id": "Part5",
+			"Name": "moonlight-detective-rig-source-v10.psd(레이어를 찾을 수 없음)"
+		},
+		{
+			"Id": "Part9",
+			"Name": "moonlight-detective-rig-source-v06.psd(레이어를 찾을 수 없음)"
+		},
+		{
+			"Id": "Part7",
+			"Name": "moonlight-detective-rig-source-v02.psd(레이어를 찾을 수 없음)"
+		},
+		{
+			"Id": "Part3",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "Part16",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "Part14",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "Part12",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "Part10",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "Part4",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "Part8",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "Part6",
+			"Name": "01_ORIGINAL_ROUGH_CUTS_NEEDS_RETOUCH"
+		},
+		{
+			"Id": "CLOTHING_REBUILT_v21",
+			"Name": "CLOTHING_REBUILT_v19"
+		},
+		{
+			"Id": "CLOTHING_REBUILT_v20",
+			"Name": "CLOTHING_REBUILT_v19"
+		},
+		{
+			"Id": "CLOTHING_REBUILT_v19",
+			"Name": "CLOTHING_REBUILT_v19"
+		}
+	],
+	"ArtMeshes": [
+		{
+			"Id": "CUT_brow_VL_rough",
+			"Name": "CUT_brow_VL_rough"
+		},
+		{
+			"Id": "CUT_brow_VR_rough",
+			"Name": "CUT_brow_VR_rough"
+		},
+		{
+			"Id": "CUT_eye_VL_group_rough",
+			"Name": "CUT_eye_VL_group_rough"
+		},
+		{
+			"Id": "CUT_eye_VR_group_rough",
+			"Name": "CUT_eye_VR_group_rough"
+		},
+		{
+			"Id": "CUT_beauty_mark_VR",
+			"Name": "CUT_beauty_mark_VR"
+		},
+		{
+			"Id": "CUT_mouth_closed_rough",
+			"Name": "CUT_mouth_closed_rough"
+		},
+		{
+			"Id": "CUT_hat_front",
+			"Name": "CUT_hat_front"
+		},
+		{
+			"Id": "CUT_hat_ribbon_VL",
+			"Name": "CUT_hat_ribbon_VL"
+		},
+		{
+			"Id": "CUT_earring_VL",
+			"Name": "CUT_earring_VL"
+		},
+		{
+			"Id": "CUT_earring_VR",
+			"Name": "CUT_earring_VR"
+		},
+		{
+			"Id": "CUT_front_bangs",
+			"Name": "CUT_front_bangs"
+		},
+		{
+			"Id": "CUT_hair_front_VL",
+			"Name": "CUT_hair_front_VL"
+		},
+		{
+			"Id": "CUT_hair_front_VR",
+			"Name": "CUT_hair_front_VR"
+		},
+		{
+			"Id": "CUT_ear_VR",
+			"Name": "CUT_ear_VR"
+		},
+		{
+			"Id": "CUT_face",
+			"Name": "CUT_face"
+		},
+		{
+			"Id": "CUT_neck",
+			"Name": "CUT_neck"
+		},
+		{
+			"Id": "CUT_brooch_chain_VR",
+			"Name": "CUT_brooch_chain_VR"
+		},
+		{
+			"Id": "CUT_tie_clasp_bow",
+			"Name": "CUT_tie_clasp_bow"
+		},
+		{
+			"Id": "CUT_waist_belt",
+			"Name": "CUT_waist_belt"
+		},
+		{
+			"Id": "CUT_cuff_VL",
+			"Name": "CUT_cuff_VL"
+		},
+		{
+			"Id": "CUT_cuff_VR",
+			"Name": "CUT_cuff_VR"
+		},
+		{
+			"Id": "CUT_collar_VL",
+			"Name": "CUT_collar_VL"
+		},
+		{
+			"Id": "CUT_collar_VR",
+			"Name": "CUT_collar_VR"
+		},
+		{
+			"Id": "CUT_coat_lapel_VL",
+			"Name": "CUT_coat_lapel_VL"
+		},
+		{
+			"Id": "CUT_coat_lapel_VR",
+			"Name": "CUT_coat_lapel_VR"
+		},
+		{
+			"Id": "CUT_sleeve_VL",
+			"Name": "CUT_sleeve_VL"
+		},
+		{
+			"Id": "CUT_sleeve_VR",
+			"Name": "CUT_sleeve_VR"
+		},
+		{
+			"Id": "CUT_body_base",
+			"Name": "CUT_body_base"
+		},
+		{
+			"Id": "CUT_coat_rear_VL",
+			"Name": "CUT_coat_rear_VL"
+		},
+		{
+			"Id": "CUT_coat_rear_VR",
+			"Name": "CUT_coat_rear_VR"
+		},
+		{
+			"Id": "CUT_hair_back_VL",
+			"Name": "CUT_hair_back_VL"
+		},
+		{
+			"Id": "CUT_hair_back_VR",
+			"Name": "CUT_hair_back_VR"
+		},
+		{
+			"Id": "EXPR_eye_closed_VR",
+			"Name": "EXPR_eye_closed_VR"
+		},
+		{
+			"Id": "EXPR_eye_closed_VL",
+			"Name": "EXPR_eye_closed_VL"
+		},
+		{
+			"Id": "PATCH_face_under_eye_mouth",
+			"Name": "PATCH_face_under_eye_mouth"
+		},
+		{
+			"Id": "MOUTH_STAGE_06",
+			"Name": "MOUTH_STAGE_06"
+		},
+		{
+			"Id": "MOUTH_STAGE_05",
+			"Name": "MOUTH_STAGE_05"
+		},
+		{
+			"Id": "MOUTH_STAGE_04",
+			"Name": "MOUTH_STAGE_04"
+		},
+		{
+			"Id": "MOUTH_STAGE_03",
+			"Name": "MOUTH_STAGE_03"
+		},
+		{
+			"Id": "MOUTH_STAGE_02",
+			"Name": "MOUTH_STAGE_02"
+		},
+		{
+			"Id": "MOUTH_STAGE_01",
+			"Name": "MOUTH_STAGE_01"
+		},
+		{
+			"Id": "MOUTH_STAGE_00",
+			"Name": "MOUTH_STAGE_00"
+		},
+		{
+			"Id": "GAZE_eye_VL_iris",
+			"Name": "GAZE_eye_VL_iris"
+		},
+		{
+			"Id": "GAZE_eye_VL_sclera",
+			"Name": "GAZE_eye_VL_sclera"
+		},
+		{
+			"Id": "GAZE_eye_VR_iris",
+			"Name": "GAZE_eye_VR_iris"
+		},
+		{
+			"Id": "GAZE_eye_VR_sclera",
+			"Name": "GAZE_eye_VR_sclera"
+		},
+		{
+			"Id": "UNDERPAINT_neck_extension",
+			"Name": "UNDERPAINT_neck_extension"
+		},
+		{
+			"Id": "EYE_lower_lash_VL",
+			"Name": "EYE_lower_lash_VL"
+		},
+		{
+			"Id": "EYE_lower_lash_VR",
+			"Name": "EYE_lower_lash_VR"
+		},
+		{
+			"Id": "CLOTH_hip_strap",
+			"Name": "CLOTH_hip_strap"
+		},
+		{
+			"Id": "CLOTH_shirt_front",
+			"Name": "CLOTH_shirt_front"
+		},
+		{
+			"Id": "CLOTH_collar_inner",
+			"Name": "CLOTH_collar_inner"
+		},
+		{
+			"Id": "CLOTH_coat_inner_tail_VL",
+			"Name": "CLOTH_coat_inner_tail_VL"
+		},
+		{
+			"Id": "CLOTH_coat_inner_tail_VR",
+			"Name": "CLOTH_coat_inner_tail_VR"
+		},
+		{
+			"Id": "V02_blush_cheek",
+			"Name": "V02_blush_cheek"
+		},
+		{
+			"Id": "V02_mouth_12_smirk",
+			"Name": "V02_mouth_12_smirk"
+		},
+		{
+			"Id": "V02_mouth_11_grit",
+			"Name": "V02_mouth_11_grit"
+		},
+		{
+			"Id": "V02_mouth_10_pout",
+			"Name": "V02_mouth_10_pout"
+		},
+		{
+			"Id": "V02_mouth_09_frown",
+			"Name": "V02_mouth_09_frown"
+		},
+		{
+			"Id": "V02_mouth_08_open_o",
+			"Name": "V02_mouth_08_open_o"
+		},
+		{
+			"Id": "V02_mouth_07_open_u",
+			"Name": "V02_mouth_07_open_u"
+		},
+		{
+			"Id": "V02_mouth_06_open_i",
+			"Name": "V02_mouth_06_open_i"
+		},
+		{
+			"Id": "V02_mouth_05_open_a",
+			"Name": "V02_mouth_05_open_a"
+		},
+		{
+			"Id": "V02_mouth_04_laugh",
+			"Name": "V02_mouth_04_laugh"
+		},
+		{
+			"Id": "V02_mouth_03_grin",
+			"Name": "V02_mouth_03_grin"
+		},
+		{
+			"Id": "V02_mouth_02_smile",
+			"Name": "V02_mouth_02_smile"
+		},
+		{
+			"Id": "V02_mouth_01_neutral",
+			"Name": "V02_mouth_01_neutral"
+		},
+		{
+			"Id": "V02_eyes_12_teary",
+			"Name": "V02_eyes_12_teary"
+		},
+		{
+			"Id": "V02_eyes_11_sleepy",
+			"Name": "V02_eyes_11_sleepy"
+		},
+		{
+			"Id": "V02_eyes_10_suspicious",
+			"Name": "V02_eyes_10_suspicious"
+		},
+		{
+			"Id": "V02_eyes_09_surprised",
+			"Name": "V02_eyes_09_surprised"
+		},
+		{
+			"Id": "V02_eyes_08_sad",
+			"Name": "V02_eyes_08_sad"
+		},
+		{
+			"Id": "V02_eyes_07_angry",
+			"Name": "V02_eyes_07_angry"
+		},
+		{
+			"Id": "V02_eyes_06_wink_vr",
+			"Name": "V02_eyes_06_wink_vr"
+		},
+		{
+			"Id": "V02_eyes_05_wink_vl",
+			"Name": "V02_eyes_05_wink_vl"
+		},
+		{
+			"Id": "V02_eyes_04_closed",
+			"Name": "V02_eyes_04_closed"
+		},
+		{
+			"Id": "V02_eyes_03_happy",
+			"Name": "V02_eyes_03_happy"
+		},
+		{
+			"Id": "V02_eyes_02_soft",
+			"Name": "V02_eyes_02_soft"
+		},
+		{
+			"Id": "V02_eyes_01_neutral",
+			"Name": "V02_eyes_01_neutral"
+		}
+	]
+}

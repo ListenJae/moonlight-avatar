@@ -1,0 +1,52 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "http_port": 8760,
+    "https_port": 8761,
+    "rig_ws_port": 8765,
+    "enable_https_for_iphone": true
+  },
+  "capture": {
+    "default_source": "iphone_browser",
+    "webcam_index": 0,
+    "webcam_width": 640,
+    "webcam_height": 480,
+    "webcam_fps": 30,
+    "stream_url": "",
+    "iphone_ifacialmocap_port": 49983,
+    "iphone_osc_port": 11111,
+    "mirror_x": true,
+    "target_fps": 60
+  },
+  "rig": {
+    "profile": "moonlight_detective",
+    "model_dir": "web/models/moonlight-v13",
+    "smoothing_preset": "balanced",
+    "link_blinks": false,
+    "quantize_mouth_stages": false,
+    "auto_breath": true
+  },
+  "outputs": {
+    "vtube_studio": {
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 8001,
+      "plugin_name": "Antigravity Facial Capture",
+      "plugin_developer": "Moonlight Detective Studio",
+      "mode": "vts_tracking"
+    },
+    "osc_vmc": {
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 39539,
+      "send_vmc": true,
+      "send_live2d_osc": true,
+      "send_arkit_osc": false
+    },
+    "rig_websocket": {
+      "enabled": true,
+      "host": "0.0.0.0",
+      "port": 8765
+    }
+  }
+}

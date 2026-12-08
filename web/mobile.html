@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>iPhone Facial Capture Camera</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0e18;
+      color: #edf2ff;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    header {
+      padding: 12px 16px;
+      background: #131a2b;
+      border-bottom: 1px solid #26324d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #1d2740;
+      color: #93a3c7;
+    }
+    .pill.ok { background: rgba(61, 220, 151, 0.2); color: #3ddc97; }
+    .pill.err { background: rgba(255, 107, 122, 0.2); color: #ff6b7a; }
+    .stage {
+      flex: 1;
+      position: relative;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    .controls {
+      padding: 14px 16px 24px;
+      background: #131a2b;
+      border-top: 1px solid #26324d;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    button {
+      padding: 14px 12px;
+      border-radius: 10px;
+      border: 1px solid #304064;
+      background: #1d2740;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    button.primary {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #4b7ff7, #7b5cff);
+      border: none;
+    }
+    .msg {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(10, 14, 24, 0.78);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>iPhone Facial Capture</span>
+    <span id="statusPill" class="pill">Ready</span>
+  </header>
+  <div class="stage">
+    <video id="vid" autoplay playsinline muted></video>
+    <div id="infoMsg" class="msg">Tap "Start iPhone Camera" to stream face tracking to your PC rig.</div>
+  </div>
+  <div class="controls">
+    <button id="btnStart" class="primary">Start iPhone Camera</button>
+    <button id="btnCal">Calibrate Neutral</button>
+    <button id="btnFlip">Switch Lens</button>
+  </div>
+  <canvas id="capCanvas" width="480" height="360" style="display:none;"></canvas>
+
+  <script>
+    const vid = document.getElementById('vid');
+    const canvas = document.getElementById('capCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusPill = document.getElementById('statusPill');
+    const infoMsg = document.getElementById('infoMsg');
+    const btnStart = document.getElementById('btnStart');
+
+    let stream = null;
+    let ws = null;
+    let running = false;
+    let facingMode = 'user';
+    let waitingAck = false;
+
+    function setPill(text, cls = '') {
+      statusPill.textContent = text;
+      statusPill.className = 'pill ' + cls;
+    }
+
+    async function startCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setPill('HTTPS Required', 'err');
+        infoMsg.textContent = 'iOS Safari requires HTTPS (port 8761) for camera access.';
+        return;
+      }
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } },
+          audio: false,
+        });
+        vid.srcObject = stream;
+        vid.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
+        await vid.play();
+      } catch (err) {
+        setPill('Cam Denied', 'err');
+        infoMsg.textContent = `Camera error: ${err.message}`;
+        return;
+      }
+
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      ws = new WebSocket(`${proto}//${location.host}/ws/mobile`);
+      ws.binaryType = 'arraybuffer';
+
+      ws.onopen = () => {
+        running = true;
+        waitingAck = false;
+        setPill('Streaming', 'ok');
+        btnStart.textContent = 'Stop Camera';
+        infoMsg.textContent = 'Streaming to Facial Capture Studio...';
+        pumpFrame();
+      };
+
+      ws.onmessage = (ev) => {
+        try {
+          const data = JSON.parse(ev.data);
+          if (data.type === 'ack') {
+            waitingAck = false;
+            setPill(data.face_detected ? `Tracked · ${data.fps} FPS` : `No Face · ${data.fps} FPS`, data.face_detected ? 'ok' : '');
+          } else if (data.type === 'calibrated') {
+            infoMsg.textContent = 'Neutral pose calibrated!';
+          }
+        } catch {}
+      };
+
+      ws.onclose = () => {
+        if (running) {
+          setPill('Disconnected', 'err');
+          running = false;
+          btnStart.textContent = 'Start iPhone Camera';
+        }
+      };
+    }
+
+    function stopCamera() {
+      running = false;
+      if (ws) { ws.close(); ws = null; }
+      if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+      setPill('Stopped', '');
+      btnStart.textContent = 'Start iPhone Camera';
+    }
+
+    function pumpFrame() {
+      if (!running || !ws || ws.readyState !== WebSocket.OPEN) return;
+      if (!waitingAck && vid.readyState >= 2) {
+        const vw = vid.videoWidth || 480;
+        const vh = vid.videoHeight || 360;
+        const targetW = 480;
+        const targetH = Math.max(1, Math.round((vh / vw) * targetW));
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        ctx.drawImage(vid, 0, 0, targetW, targetH);
+        waitingAck = true;
+        canvas.toBlob((blob) => {
+          if (blob && ws && ws.readyState === WebSocket.OPEN) {
+            blob.arrayBuffer().then((buf) => ws.send(buf));
+          } else {
+            waitingAck = false;
+          }
+        }, 'image/jpeg', 0.72);
+      }
+      setTimeout(pumpFrame, 33);
+    }
+
+    btnStart.onclick = () => (running ? stopCamera() : startCamera());
+    document.getElementById('btnCal').onclick = () => {
+      if (ws && ws.readyState === WebSocket.OPEN) ws.send('calibrate');
+    };
+    document.getElementById('btnFlip').onclick = () => {
+      facingMode = facingMode === 'user' ? 'environment' : 'user';
+      if (running) startCamera();
+    };
+  </script>
+</body>
+</html>

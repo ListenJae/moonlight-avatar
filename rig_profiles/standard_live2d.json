@@ -1,0 +1,61 @@
+{
+  "id": "standard_live2d",
+  "name": "Standard Live2D Cubism 4/5 Rig",
+  "description": "Generic Live2D Cubism standard parameter profile (full ±30° head rotation, standard brow angle sign).",
+  "brow_angle_positive_is_angry": false,
+  "mouth_discrete_stages": [],
+  "head_gains": {
+    "yaw_scale": 1.2,
+    "pitch_scale": 1.2,
+    "roll_scale": 1.0,
+    "body_x_ratio": 0.35,
+    "body_y_ratio": 0.3,
+    "body_z_ratio": 0.35
+  },
+  "eye_tuning": {
+    "blink_low": 0.08,
+    "blink_high": 0.68,
+    "blink_gamma": 1.15,
+    "gaze_x_gain": 1.35,
+    "gaze_y_gain": 1.45,
+    "smile_squint_gain": 1.2
+  },
+  "mouth_tuning": {
+    "open_deadzone": 0.04,
+    "open_gain": 1.45,
+    "open_gamma": 0.9,
+    "smile_gain": 1.3,
+    "frown_gain": 1.2,
+    "funnel_weight": 0.35
+  },
+  "brow_tuning": {
+    "y_gain": 1.35,
+    "x_gain": 1.0,
+    "angle_gain": 1.35
+  },
+  "parameters": {
+    "ParamAngleX": { "min": -30.0, "default": 0.0, "max": 30.0, "group": "Head", "label": "Head Yaw (Angle X)" },
+    "ParamAngleY": { "min": -30.0, "default": 0.0, "max": 30.0, "group": "Head", "label": "Head Pitch (Angle Y)" },
+    "ParamAngleZ": { "min": -30.0, "default": 0.0, "max": 30.0, "group": "Head", "label": "Head Roll (Angle Z)" },
+    "ParamBodyAngleX": { "min": -10.0, "default": 0.0, "max": 10.0, "group": "Body", "label": "Body X" },
+    "ParamBodyAngleY": { "min": -10.0, "default": 0.0, "max": 10.0, "group": "Body", "label": "Body Y" },
+    "ParamBodyAngleZ": { "min": -10.0, "default": 0.0, "max": 10.0, "group": "Body", "label": "Body Z" },
+    "ParamEyeLOpen": { "min": 0.0, "default": 1.0, "max": 1.0, "group": "Eyes", "label": "Left Eye Open" },
+    "ParamEyeROpen": { "min": 0.0, "default": 1.0, "max": 1.0, "group": "Eyes", "label": "Right Eye Open" },
+    "ParamEyeLSmile": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Left Eye Smile" },
+    "ParamEyeRSmile": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Right Eye Smile" },
+    "ParamEyeBallX": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Eye Gaze X" },
+    "ParamEyeBallY": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Eye Gaze Y" },
+    "ParamBrowLY": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Left Brow Y" },
+    "ParamBrowRY": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Right Brow Y" },
+    "ParamBrowLX": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Left Brow X" },
+    "ParamBrowRX": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Right Brow X" },
+    "ParamBrowLAngle": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Left Brow Angle" },
+    "ParamBrowRAngle": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Right Brow Angle" },
+    "ParamMouthOpenY": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Mouth", "label": "Mouth Open" },
+    "ParamMouthForm": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Mouth", "label": "Mouth Form" },
+    "ParamCheek": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Face", "label": "Cheek" },
+    "ParamBreath": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Body", "label": "Breath" }
+  },
+  "expressions": []
+}

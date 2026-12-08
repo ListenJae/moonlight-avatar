@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>달빛탐정 · Live2D 데모</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    body{margin:0;background:#10101b;color:#eee9f7;font-family:system-ui,sans-serif}
+    .demo-head{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;gap:16px;border-bottom:1px solid #353047}
+    .demo-head h1{font-size:21px;margin:0 0 5px}.demo-head p{margin:0;font-size:12px;color:#b8accb}
+    .demo-head a{color:#d4b5ff}.demo-layout{display:grid;grid-template-columns:minmax(360px,1fr) 390px;max-width:1500px;margin:auto;gap:20px;padding:20px}
+    .stage{position:sticky;top:16px;height:calc(100vh - 145px);min-height:450px;border:1px solid #393047;border-radius:18px;background:radial-gradient(ellipse at 50% 40%,#38283f,#171420 75%);overflow:hidden}
+    #rigCanvas{display:block;width:100%;height:100%}.stage-status{position:absolute;top:16px;left:16px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+    .demo-controls .card{margin-bottom:14px}.demo-controls h2{font-size:15px}.demo-controls .row label{min-width:60px}.demo-controls select{min-width:0}
+    .demo-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.demo-controls .small-note{line-height:1.65}
+    .demo-params{max-height:47vh;overflow:auto}.demo-param{padding:9px 0;border-bottom:1px solid #30293e}.demo-param label{display:flex;justify-content:space-between;font-size:12px;gap:8px}.demo-param input{width:100%;min-width:0;margin:4px 0;accent-color:#b68cea}.demo-param output{font-variant-numeric:tabular-nums;color:#d4b5ff}
+    #poseValues{width:100%;height:180px;background:#12101c;color:#cabbdc;border:1px solid #443951;border-radius:6px;padding:8px;font-size:11px;box-sizing:border-box}summary{cursor:pointer;font-size:12px;margin-bottom:10px}
+    .cal-message{font-size:12px;line-height:1.7;color:#d5c8e9;margin-bottom:0}.cal-message.err{color:#ffb2b9}#calWizard h3{margin:12px 0 8px;font-size:18px}#calWizard progress{width:100%;accent-color:#b68cea}#calProfiles,#calName{width:100%;margin:5px 0 10px}#calStep,#calFace{font-size:12px;color:#bcb0ce}.cal-privacy{font-size:11px;color:#9d92ae;line-height:1.6}.cal-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.cal-actions button{white-space:normal}button:disabled{opacity:.45;cursor:default}
+    .demo-head-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#demoExitFocus{display:none;position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:5;opacity:.55}#demoExitFocus:hover,#demoExitFocus:focus-visible{opacity:1}
+    body.avatar-only{overflow:hidden}body.avatar-only .demo-head,body.avatar-only .demo-controls,body.avatar-only .stage-status{display:none}body.avatar-only .demo-layout{display:block;max-width:none;margin:0;padding:0}body.avatar-only .stage{position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;border:0;border-radius:0}body.avatar-only #demoExitFocus{display:block}
+    @media(max-width:850px){.demo-layout{grid-template-columns:1fr;padding:12px}.stage{position:relative;top:0;height:64vh;min-height:360px}.demo-head{padding:16px}.demo-head h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header class="demo-head"><div><h1>달빛탐정 · Live2D 데모</h1><p>카메라 추적 · 눈 12종 · 입 12종 · 홍조</p></div><div class="demo-head-actions"><button id="demoFocus" class="btn" aria-label="아바타만 전체 화면으로 보기">아바타만 보기</button><a href="/">카메라·트래커 설정 ↗</a></div></header>
+  <main class="demo-layout">
+    <section class="stage" aria-label="Live2D 모델 미리보기">
+      <canvas id="rigCanvas" width="800" height="900" aria-label="달빛탐정 모델"></canvas>
+      <div class="stage-status"><span id="rigModelStatus" class="pill">v13 모델 불러오는 중…</span><span id="demoConnection" class="pill">트래커 연결 중</span></div>
+      <button id="demoExitFocus" class="btn" title="Esc로도 돌아갈 수 있습니다">↙ 설정으로 복귀</button>
+    </section>
+    <aside class="demo-controls">
+      <section class="card" id="calibration">
+        <h2>나에게 맞춰 체험하기</h2>
+        <div id="calSetup">
+          <p id="calSummary" class="small-note">내 표정을 한 번 등록하면 나에게 맞는 원화로 자동 전환됩니다.</p>
+          <label for="calProfiles" class="small-note">체험자 설정</label><select id="calProfiles"><option value="">기본 자동 판정</option></select>
+          <div class="demo-param"><label for="calSensitivity">표정 반응 강도 <output id="calSensitivityValue" for="calSensitivity">1.6×</output></label><input id="calSensitivity" type="range" min="1" max="2.5" step="0.1" value="1.6" aria-describedby="calSensitivityHelp" disabled></div>
+          <p id="calSensitivityHelp" class="small-note">보정한 표정이 잘 안 나오면 높이고, 너무 쉽게 바뀌면 낮추세요. 체험자별로 저장됩니다.</p>
+          <label for="calName" class="small-note">새 체험자 이름 (선택)</label><input id="calName" type="text" maxlength="40" placeholder="예: 체험자 1">
+          <div class="cal-actions"><button id="calStart" class="btn" disabled>새 체험자 보정</button><button id="calRedo" class="btn" disabled>다시 보정</button></div>
+          <p class="small-note">무표정부터 측정한 뒤, 원하는 눈·입 표정만 등록하세요. 어려운 단계는 건너뛰고 중간에 체험을 시작할 수 있습니다.</p>
+        </div>
+        <div id="calWizard" hidden>
+          <p id="calStep"></p><h3 id="calTitle"></h3><p id="calCue" class="small-note"></p>
+          <p id="calFace">얼굴 입력 대기</p><progress id="calProgress" max="2" value="0" aria-label="표정 측정 진행률"></progress>
+          <div class="cal-actions"><button id="calRecord" class="btn" disabled>3초 뒤 측정</button><button id="calNext" class="btn" hidden>다음 표정</button><button id="calSkip" class="btn">건너뛰기</button></div>
+          <div class="cal-actions"><button id="calFinish" class="btn" disabled>등록한 표정으로 체험</button><button id="calCancel" class="btn">취소</button></div>
+        </div>
+        <p id="calMessage" class="cal-message" role="status" aria-live="polite"></p>
+        <p class="cal-privacy">표정 설정만 이 브라우저에 저장합니다. 영상은 저장하지 않습니다.</p>
+      </section>
+      <section class="card">
+        <h2>자동 표정</h2>
+        <label class="toggle-item"><input type="checkbox" id="demoAutomatic" checked> 얼굴에 맞춰 표정 자동 전환</label>
+        <p id="demoExpressionStatus" class="small-note">기본 추적 · 립싱크</p>
+        <details><summary>수동 표정 선택</summary>
+          <div class="row"><label for="demoEyes">눈</label><select id="demoEyes" disabled></select></div>
+          <div class="row"><label for="demoMouth">입</label><select id="demoMouth" disabled></select></div>
+        </details>
+        <div class="demo-actions"><button class="btn" id="demoReset">기본 포즈</button><label class="toggle-item"><input type="checkbox" id="demoTracking" checked> 카메라 추적 사용</label></div>
+        <p class="small-note">얼굴 변화를 따라 눈·입 표정이 자동으로 바뀝니다. 말할 때는 립싱크로 이어지며, 직접 원화를 선택하면 수동 모드로 전환됩니다.</p>
+      </section>
+      <section class="card"><h2>모델 파라미터 <span id="demoParamCount" class="small-note"></span></h2><p class="small-note">슬라이더를 움직이면 해당 값만 고정됩니다. 카메라 추적을 다시 켜면 고정값이 해제됩니다.</p><div id="demoParameters" class="demo-params"></div></section>
+      <section class="card"><details><summary>현재 파라미터 JSON</summary><textarea id="poseValues" readonly aria-label="현재 파라미터 JSON"></textarea><button class="btn" id="demoDownload">JSON 저장</button></details></section>
+    </aside>
+  </main>
+  <script src="/static/vendor/live2dcubismcore-5.3.min.js"></script>
+  <script src="/static/moonlight-rig.js?v=13-gain-focus2"></script>
+  <script src="/static/demo.js?v=13-gain-focus2"></script>
+  <script src="/static/calibration.js?v=13-gain-focus2"></script>
+</body>
+</html>

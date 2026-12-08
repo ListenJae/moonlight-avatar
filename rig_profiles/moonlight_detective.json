@@ -1,0 +1,79 @@
+{
+  "id": "moonlight_detective",
+  "name": "Moonlight Detective (Live2D Cubism 5.3)",
+  "description": "Tuned specifically for D:\\vtuber\\live2d\\moonlight-detective-cubism-v01 (v04 & v05). Uses verified MOC brow angle sign (+1 medial down = angry/determined, -1 medial up = sad), safe head roll clamp, 7-stage lip-sync landmarks, and core + v05 premade expressions.",
+  "cdi3_reference": "../live2d/moonlight-detective-cubism-v01/runtime-v04-vtubestudio-ready/moonlight-detective.cdi3.json",
+  "brow_angle_positive_is_angry": true,
+  "mouth_discrete_stages": [0.0, 0.25, 0.45, 0.65, 0.75, 0.85, 1.0],
+  "mouth_stage_boundaries": [0.145, 0.379, 0.566, 0.710, 0.790, 0.912],
+  "head_gains": {
+    "yaw_scale": 1.15,
+    "pitch_scale": 1.15,
+    "roll_scale": 0.45,
+    "body_x_ratio": 0.35,
+    "body_y_ratio": 0.28,
+    "body_z_ratio": 0.35
+  },
+  "eye_tuning": {
+    "blink_low": 0.08,
+    "blink_high": 0.68,
+    "blink_gamma": 1.15,
+    "gaze_x_gain": 1.35,
+    "gaze_y_gain": 1.45,
+    "smile_squint_gain": 1.2
+  },
+  "mouth_tuning": {
+    "open_deadzone": 0.04,
+    "open_gain": 1.45,
+    "open_gamma": 0.9,
+    "smile_gain": 1.3,
+    "frown_gain": 1.2,
+    "funnel_weight": 0.35
+  },
+  "brow_tuning": {
+    "y_gain": 1.35,
+    "x_gain": 1.0,
+    "angle_gain": 1.35
+  },
+  "parameters": {
+    "ParamAngleX": { "min": -30.0, "default": 0.0, "max": 30.0, "group": "Head", "label": "Head Yaw (Angle X)" },
+    "ParamAngleY": { "min": -30.0, "default": 0.0, "max": 30.0, "group": "Head", "label": "Head Pitch (Angle Y)" },
+    "ParamAngleZ": { "min": -6.0, "default": 0.0, "max": 6.0, "safe_min": -4.5, "safe_max": 4.5, "group": "Head", "label": "Head Roll (Angle Z, safe ±4.5°)" },
+    "ParamBodyAngleX": { "min": -10.0, "default": 0.0, "max": 10.0, "group": "Body", "label": "Body X" },
+    "ParamBodyAngleY": { "min": -10.0, "default": 0.0, "max": 10.0, "group": "Body", "label": "Body Y" },
+    "ParamBodyAngleZ": { "min": -10.0, "default": 0.0, "max": 10.0, "group": "Body", "label": "Body Z" },
+    "ParamEyeLOpen": { "min": 0.0, "default": 1.0, "max": 1.0, "group": "Eyes", "label": "Char Left Eye Open" },
+    "ParamEyeROpen": { "min": 0.0, "default": 1.0, "max": 1.0, "group": "Eyes", "label": "Char Right Eye Open" },
+    "ParamEyeLSmile": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Char Left Eye Smile" },
+    "ParamEyeRSmile": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Char Right Eye Smile" },
+    "ParamEyeBallX": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Eye Gaze X" },
+    "ParamEyeBallY": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Eyes", "label": "Eye Gaze Y" },
+    "ParamBrowLY": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Char Left Brow Y" },
+    "ParamBrowRY": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Char Right Brow Y" },
+    "ParamBrowLX": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Char Left Brow X" },
+    "ParamBrowRX": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Char Right Brow X" },
+    "ParamBrowLAngle": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Char Left Brow Angle (+angry/-sad)" },
+    "ParamBrowRAngle": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Brows", "label": "Char Right Brow Angle (+angry/-sad)" },
+    "ParamMouthOpenY": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Mouth", "label": "Mouth Open (7-stage lip-sync)" },
+    "ParamMouthForm": { "min": -1.0, "default": 0.0, "max": 1.0, "group": "Mouth", "label": "Mouth Form (-frown/+smile)" },
+    "ParamCheek": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Face", "label": "Cheek Blush" },
+    "ParamBreath": { "min": 0.0, "default": 0.0, "max": 1.0, "group": "Body", "label": "Breathing" },
+    "ParamPremadeEyes": { "min": 0.0, "default": 0.0, "max": 12.0, "group": "Premade v05", "label": "Premade Eyes (0=Live, 1-12=v02)" },
+    "ParamPremadeMouth": { "min": 0.0, "default": 0.0, "max": 12.0, "group": "Premade v05", "label": "Premade Mouth (0=Live, 1-12=v02)" }
+  },
+  "expressions": [
+    { "name": "angry", "label": "Angry (화남)", "file": "angry.exp3.json", "overrides": { "ParamBrowLY": -0.25, "ParamBrowRY": -0.25, "ParamBrowLAngle": 0.85, "ParamBrowRAngle": 0.85 }, "blend": "Add" },
+    { "name": "sad", "label": "Sad (슬픔)", "file": "sad.exp3.json", "overrides": { "ParamBrowLY": 0.2, "ParamBrowRY": 0.2, "ParamBrowLAngle": -0.65, "ParamBrowRAngle": -0.65 }, "blend": "Add" },
+    { "name": "surprised", "label": "Surprised (놀람)", "file": "surprised.exp3.json", "overrides": { "ParamBrowLY": 0.8, "ParamBrowRY": 0.8, "ParamMouthOpenY": 0.85 }, "blend": "Mixed" },
+    { "name": "questioning", "label": "Questioning (의문)", "file": "questioning.exp3.json", "overrides": { "ParamBrowLY": 0.65, "ParamBrowRY": -0.1, "ParamBrowLAngle": -0.2, "ParamBrowRAngle": 0.15 }, "blend": "Add" },
+    { "name": "determined", "label": "Determined (결의)", "file": "determined.exp3.json", "overrides": { "ParamBrowLY": -0.15, "ParamBrowRY": -0.15, "ParamBrowLAngle": 0.4, "ParamBrowRAngle": 0.4 }, "blend": "Add" },
+    { "name": "wink_left", "label": "Wink L (왼쪽 윙크)", "file": "wink_left.exp3.json", "overrides": { "ParamEyeLOpen": 0.0 }, "blend": "Overwrite" },
+    { "name": "wink_right", "label": "Wink R (오른쪽 윙크)", "file": "wink_right.exp3.json", "overrides": { "ParamEyeROpen": 0.0 }, "blend": "Overwrite" },
+    { "name": "eyes_closed", "label": "Eyes Closed (눈 감기)", "file": "eyes_closed.exp3.json", "overrides": { "ParamEyeLOpen": 0.0, "ParamEyeROpen": 0.0 }, "blend": "Overwrite" },
+    { "name": "blush", "label": "Blush (볼 홍조)", "file": "blush.exp3.json", "overrides": { "ParamCheek": 1.0 }, "blend": "Overwrite" },
+    { "name": "v02_talk_happy_eyes", "label": "Talk + Happy Eyes", "file": "v02_talk_happy_eyes.exp3.json", "overrides": { "ParamPremadeEyes": 3.0, "ParamPremadeMouth": 0.0, "ParamCheek": 0.6 }, "blend": "Overwrite" },
+    { "name": "v02_talk_suspicious_eyes", "label": "Talk + Suspicious Eyes", "file": "v02_talk_suspicious_eyes.exp3.json", "overrides": { "ParamPremadeEyes": 10.0, "ParamPremadeMouth": 0.0 }, "blend": "Overwrite" },
+    { "name": "v02_talk_sleepy_eyes", "label": "Talk + Sleepy Eyes", "file": "v02_talk_sleepy_eyes.exp3.json", "overrides": { "ParamPremadeEyes": 11.0, "ParamPremadeMouth": 0.0 }, "blend": "Overwrite" },
+    { "name": "v02_talk_teary_eyes", "label": "Talk + Teary Eyes", "file": "v02_talk_teary_eyes.exp3.json", "overrides": { "ParamPremadeEyes": 12.0, "ParamPremadeMouth": 0.0, "ParamCheek": 0.5 }, "blend": "Overwrite" }
+  ]
+}

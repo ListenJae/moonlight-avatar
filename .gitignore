@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.certs/
+*token*.json
+.env*
+*.log
+.DS_Store
+node_modules/
+models/*.task
+web/vendor/live2dcubismcore*.js

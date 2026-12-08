@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moonlight Detective — Facial Capture &amp; Rigging Bridge</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div>
+        <h1>Facial Capture &amp; Live2D Rigging Bridge</h1>
+        <div class="sub">Webcam · iPhone TrueDepth UDP · iPhone Safari Cam → VTube Studio / Cubism / OSC / VMC</div>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span id="pillFace" class="pill warn">Face: Waiting</span>
+      <span id="pillFps" class="pill">0 FPS</span>
+      <span id="pillSource" class="pill">Source: --</span>
+      <select id="profileSelect" style="width: 220px; flex: 0 0 auto;"></select>
+      <button id="btnCalibrate" class="btn primary">Calibrate Neutral</button>
+      <button id="btnResetCal" class="btn">Reset</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- LEFT COLUMN: INPUT CAPTURE -->
+    <section>
+      <div class="card">
+        <h2>
+          <span>Capture Source</span>
+          <span id="sourceStatusBadge" class="small-note">--</span>
+        </h2>
+
+        <div class="preview-box">
+          <img id="previewImg" alt="Camera preview" />
+          <div id="previewPlaceholder" class="preview-placeholder">
+            Waiting for camera / iPhone stream...
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn" data-source="webcam">Webcam</button>
+          <button class="tab-btn" data-source="iphone_udp">iPhone UDP</button>
+          <button class="tab-btn" data-source="iphone_browser">iPhone Web</button>
+          <button class="tab-btn" data-source="stream">Stream URL</button>
+          <button class="tab-btn" data-source="simulator">Simulator</button>
+        </div>
+
+        <!-- Webcam Pane -->
+        <div id="pane-webcam" class="source-pane">
+          <div class="row">
+            <label>Camera</label>
+            <select id="webcamSelect"></select>
+            <button id="btnScanCams" class="btn">Scan</button>
+          </div>
+          <div class="row">
+            <button id="btnStartWebcam" class="btn primary" style="width:100%;">Start Webcam Capture</button>
+          </div>
+          <div class="small-note">Supports built-in, USB, OBS Virtual Cam, Camo, Iriun, and EpocCam virtual webcams.</div>
+        </div>
+
+        <!-- iPhone TrueDepth UDP Pane -->
+        <div id="pane-iphone_udp" class="source-pane">
+          <div class="info-box" style="margin-bottom:8px;">
+            Point your iPhone tracking app to this PC IP:<br />
+            • <strong>iFacialMocap / VTube Studio iOS / Waidayo:</strong> <code id="ifmAddr">--</code><br />
+            • <strong>FaceCap / Live Link Face (OSC):</strong> <code id="oscInAddr">--</code><br />
+            <span id="udpLiveInfo">Status: Waiting for packets...</span>
+          </div>
+          <div class="row">
+            <label>iPhone IP</label>
+            <input id="iphoneIpInput" type="text" placeholder="e.g. 192.168.0.42 (optional ping)" />
+            <button id="btnPingIphone" class="btn">Ping</button>
+          </div>
+          <button id="btnStartIphoneUdp" class="btn primary" style="width:100%;">Listen for iPhone TrueDepth UDP</button>
+        </div>
+
+        <!-- iPhone Browser Cam Pane -->
+        <div id="pane-iphone_browser" class="source-pane">
+          <div class="qr-box">
+            <img id="mobileQrImg" src="/api/qr.png" alt="iPhone Camera QR Code" />
+            <div style="font-size:12px; line-height:1.45;">
+              <strong>Zero-App iPhone Camera</strong><br />
+              Scan with your iPhone Camera on the same Wi-Fi, accept the local HTTPS warning once, then tap <em>Start Camera</em>.<br />
+              <a id="mobileUrlLink" href="/mobile" target="_blank" style="color:var(--accent); word-break:break-all;">--</a>
+            </div>
+          </div>
+          <button id="btnStartIphoneWeb" class="btn primary" style="width:100%; margin-top:8px;">Activate iPhone Web Receiver</button>
+        </div>
+
+        <!-- Network Stream Pane -->
+        <div id="pane-stream" class="source-pane">
+          <div class="row">
+            <label>Stream URL</label>
+            <input id="streamUrlInput" type="text" placeholder="http://192.168.0.50:8080/video or rtsp://..." />
+          </div>
+          <button id="btnStartStream" class="btn primary" style="width:100%;">Connect Stream</button>
+        </div>
+
+        <!-- Simulator Pane -->
+        <div id="pane-simulator" class="source-pane">
+          <div class="info-box" style="margin-bottom:8px;">
+            Generates synthetic 52-blendshape + 3D head pose animation so you can verify your Live2D / VTube Studio / OSC rig connection without a camera.
+          </div>
+          <button id="btnStartSimulator" class="btn primary" style="width:100%;">Run Synthetic Rig Test</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tracking &amp; Calibration Tuning</h2>
+        <div class="row">
+          <label>Smoothing</label>
+          <select id="smoothingSelect">
+            <option value="off">Off (Raw)</option>
+            <option value="snappy">Snappy (Low Latency)</option>
+            <option value="balanced" selected>Balanced (One-Euro)</option>
+            <option value="cinematic">Cinematic (Extra Smooth)</option>
+          </select>
+        </div>
+        <div class="toggles-grid">
+          <label class="toggle-item"><input type="checkbox" id="chkMirror" checked /> Mirror X</label>
+          <label class="toggle-item"><input type="checkbox" id="chkLinkBlinks" /> Link Blinks</label>
+          <label class="toggle-item"><input type="checkbox" id="chkSafeRoll" checked /> Safe ±4.5° Roll</label>
+          <label class="toggle-item"><input type="checkbox" id="chkQuantMouth" /> 7-Stage Mouth</label>
+          <label class="toggle-item"><input type="checkbox" id="chkAutoBreath" checked /> Auto Breath</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER COLUMN: LIVE RIG MONITOR & EXPRESSIONS -->
+    <section>
+      <div class="card">
+        <h2>
+          <span>달빛탐정 · 라이브 모델 <a href="/static/demo.html" style="color:var(--accent);font-size:12px">표정·파라미터 데모 ↗</a></span>
+          <span id="rigModelStatus" class="pill">v13 모델 불러오는 중…</span>
+        </h2>
+        <div class="row" style="margin-bottom:10px">
+          <label class="toggle-item"><input type="checkbox" id="chkAutomaticExpressions" checked> 자동 표정</label>
+          <a href="/static/demo.html#calibration" class="btn">내 표정 보정하고 체험</a>
+          <span id="automaticExpressionStatus" class="small-note">기본 추적 · 립싱크</span>
+        </div>
+        <div class="rig-canvas-wrap">
+          <canvas id="rigCanvas" width="640" height="480"></canvas>
+          <div class="rig-hud">
+            <span id="hudAngles">Angle X: 0.0° · Y: 0.0° · Z: 0.0°</span>
+            <span id="mouthStageBadge">MOUTH_STAGE_00</span>
+            <span id="hudLatency">Latency: 0.0 ms</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Expression Hotkeys (Live + VTube Studio)</span>
+          <button id="btnClearExpr" class="btn danger" style="padding:4px 8px; font-size:11px;">Clear All</button>
+        </h2>
+        <div id="exprGrid" class="expr-grid"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: RIGGING OUTPUTS & PARAMETERS -->
+    <section>
+      <div class="card">
+        <h2>Rigging Connectors</h2>
+
+        <!-- VTube Studio -->
+        <div class="output-block">
+          <div class="output-head">
+            <span>VTube Studio Public API</span>
+            <span id="vtsPill" class="pill warn">--</span>
+          </div>
+          <div class="row">
+            <label style="min-width:56px;">Enable</label>
+            <input type="checkbox" id="vtsEnabled" checked style="flex:0;" />
+            <input id="vtsHost" type="text" value="127.0.0.1" style="max-width:110px;" />
+            <input id="vtsPort" type="number" value="8001" style="max-width:74px;" />
+          </div>
+          <div class="row">
+            <label style="min-width:56px;">Mode</label>
+            <select id="vtsMode">
+              <option value="vts_tracking">VTS Tracking Inputs (Recommended)</option>
+              <option value="direct_live2d">Direct Live2D Param* Injection</option>
+            </select>
+            <button id="btnSaveVts" class="btn">Apply</button>
+          </div>
+          <div id="vtsNote" class="small-note">Enable "Start API" in VTube Studio Settings (Port 8001).</div>
+        </div>
+
+        <!-- OSC / VMC -->
+        <div class="output-block">
+          <div class="output-head">
+            <span>OSC / VMC Protocol (UDP)</span>
+            <span id="oscPill" class="pill ok">Ready</span>
+          </div>
+          <div class="row">
+            <label style="min-width:56px;">Enable</label>
+            <input type="checkbox" id="oscEnabled" checked style="flex:0;" />
+            <input id="oscHost" type="text" value="127.0.0.1" style="max-width:110px;" />
+            <input id="oscPort" type="number" value="39539" style="max-width:74px;" />
+            <button id="btnSaveOsc" class="btn">Apply</button>
+          </div>
+          <div style="display:flex; gap:10px; font-size:11px; color:var(--muted);">
+            <label><input type="checkbox" id="oscVmc" checked /> VMC</label>
+            <label><input type="checkbox" id="oscLive2d" checked /> /live2d/param/*</label>
+            <label><input type="checkbox" id="oscArkit" /> /arkit/*</label>
+          </div>
+        </div>
+
+        <!-- Local WebSocket Hub -->
+        <div class="output-block" style="margin-bottom:0;">
+          <div class="output-head">
+            <span>Custom Rig WebSocket Stream</span>
+            <span id="wsRigPill" class="pill ok">0 clients</span>
+          </div>
+          <div class="small-note">
+            Endpoint: <code id="wsRigEndpoint" style="color:var(--ok);">ws://127.0.0.1:8765</code><br />
+            Streams 60 Hz JSON (<code>head</code>, <code>live2d</code>, <code>blendshapes</code>, <code>mouth_stage</code>).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Live2D Parameters (Drag to Override)</span>
+          <button id="btnClearOverrides" class="btn danger" style="padding:4px 8px; font-size:11px;">Release All</button>
+        </h2>
+        <div id="paramList" class="param-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/vendor/live2dcubismcore-5.3.min.js"></script>
+  <script src="/static/moonlight-rig.js?v=13-gain-focus2"></script>
+  <script src="/static/app.js?v=13-gain-focus2"></script>
+</body>
+</html>
