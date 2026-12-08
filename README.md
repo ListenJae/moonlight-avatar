@@ -4,6 +4,11 @@
 
 ## Mac 실행
 
+```sh
+git clone https://github.com/ListenJae/moonlight-avatar.git
+cd moonlight-avatar
+```
+
 1. Python 3.11을 설치합니다. Homebrew 사용 시 `brew install python@3.11`.
 2. 저장소 폴더에서 `bash setup-mac.sh`를 실행합니다.
 3. https://www.live2d.com/en/sdk/download/web/ 에서 Cubism SDK for Web의 약관을 확인하고 다운로드합니다. Core의 `live2dcubismcore.min.js`를 `web/vendor/live2dcubismcore-5.3.min.js`로 복사합니다. 기존 Windows 작업본의 동일 파일을 개인 맥으로 옮겨도 됩니다. Core는 공개 저장소에 올리지 마세요.
